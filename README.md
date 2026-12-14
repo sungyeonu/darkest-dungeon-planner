@@ -6,6 +6,11 @@ suggests who to recruit, what to do in town, which mission to take, the lineup, 
 Code reads the facts and enforces the rules in `SPEC.md`; an AI model only makes the judgment calls.
 Built on the OpenWorker Harness SDK. Game and save folders are only ever read, never written to.
 
+## Why I made this
+
+Darkest Dungeon is a fun game, but it can be hard to keep track of all the characters and plan each venture.
+So I made this.
+
 ![The weekly plan: mission, party, recruits and what to do in town](docs/weekly-plan.webp)
 
 ![The roster: stars, quirks, level and stress for each hero](docs/roster.png)
