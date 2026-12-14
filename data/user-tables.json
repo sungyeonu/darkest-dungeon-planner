@@ -1,0 +1,588 @@
+{
+ "_about": "Quirk ratings and class positions. Edit to taste.",
+ "quirks": {
+  "quick_reflexes": {
+   "name": "Quick Reflexes",
+   "kind": "G",
+   "rating": "OP"
+  },
+  "quickdraw": {
+   "name": "Quickdraw",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "hatred_of_unholy": {
+   "name": "Unholy Hater",
+   "kind": "G",
+   "rating": "OP"
+  },
+  "slayer_of_unholy": {
+   "name": "Slayer of Unholy",
+   "kind": "G",
+   "rating": "OP"
+  },
+  "warrior_of_light": {
+   "name": "Warrior of Light",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "on_guard": {
+   "name": "On Guard",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "hard_noggin": {
+   "name": "Hard Noggin",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "robust": {
+   "name": "Robust",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "last_gasp": {
+   "name": "Last Gasp",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "tough": {
+   "name": "Tough",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "accurate": {
+   "name": "Accurate",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "eagle_eye": {
+   "name": "Eagle Eye",
+   "kind": "G",
+   "rating": "OP"
+  },
+  "slugger": {
+   "name": "Slugger",
+   "kind": "G",
+   "rating": "OP"
+  },
+  "unerring": {
+   "name": "Unerring",
+   "kind": "G",
+   "rating": "OP"
+  },
+  "steady": {
+   "name": "Steady",
+   "kind": "G",
+   "rating": "OP"
+  },
+  "stout": {
+   "name": "Stout",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "improved_balance": {
+   "name": "Balanced",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "weald_explorer": {
+   "name": "Weald Explorer",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "weald_scrounger": {
+   "name": "Weald Scrounger",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "warren_scrounger": {
+   "name": "Warrens Scrounger",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "warren_tactician": {
+   "name": "Warrens Tactician",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "ruins_tactician": {
+   "name": "Ruins Tactician",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "eldritch_hater": {
+   "name": "Eldritch Hater",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "hatred_of_eldritch": {
+   "name": "Eldritch Hater",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "slayer_of_man": {
+   "name": "Slayer of Man",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "gift_of_the_healer": {
+   "name": "Healer's Gift",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "precision_striker": {
+   "name": "Precise Striker",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "stress_faster": {
+   "name": "Stress Faster",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "thick_blooded": {
+   "name": "Thick Blooded",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "clotter": {
+   "name": "Clotter",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "fated": {
+   "name": "Fated",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "back_tracker": {
+   "name": "Back Tracker",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "armor_haggler": {
+   "name": "Armor Tinker",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "night_owl": {
+   "name": "Night Owl",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "cove_scrounger": {
+   "name": "Cove Scrounger",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "hard_skinned": {
+   "name": "Hard Skinned",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "kleptomaniac": {
+   "name": "Kleptomaniac",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "fragile": {
+   "name": "Fragile",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "claustrophobia": {
+   "name": "Claustrophobia",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "slow_reflexes": {
+   "name": "Slow Reflexes",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "the_yips": {
+   "name": "The Yips",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "inaccurate": {
+   "name": "Inaccurate",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "winded": {
+   "name": "Winded",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "torn_rotator_cuff": {
+   "name": "Torn Rotator Cuff",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "automatonophobia": {
+   "name": "Automatonophobia",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "demonomania": {
+   "name": "Demonomania",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "plutomania": {
+   "name": "Plutomania",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "paranormania": {
+   "name": "Paranormania",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "bloodthirsty": {
+   "name": "Bloodthirsty",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "sitiomania": {
+   "name": "Sitiomania",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "dark_temptation": {
+   "name": "Dark Temptation",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "shocker": {
+   "name": "Shocker",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "phengophobia": {
+   "name": "Phengophobia",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "weald_phobe": {
+   "name": "Weald Phobe",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "god_fearing": {
+   "name": "God Fearing",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "weak_grip": {
+   "name": "Weak Grip",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "known_cheat": {
+   "name": "Known Cheat",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "love_interest": {
+   "name": "Love Interest",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "stress_eater": {
+   "name": "Stress Eater",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "gambler": {
+   "name": "Gambler",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "bad_gambler": {
+   "name": "Bad Gambler",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "fear_of_beast": {
+   "name": "Fear of Beasts",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "fear_of_eldritch": {
+   "name": "Fear of Eldritch",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "nocturnal": {
+   "name": "Nocturnal",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "diurnal": {
+   "name": "Diurnal",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "flagellant": {
+   "name": "Flagellant",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "thanatophobia": {
+   "name": "Thanatophobia",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "zoophobia": {
+   "name": "Zoophobia",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "faithless": {
+   "name": "Faithless",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "anemic": {
+   "name": "Anemic",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "mercurial": {
+   "name": "Mercurial",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "suicidal": {
+   "name": "Suicidal",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "guilty_conscience": {
+   "name": "Guilty Conscience",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "meditator": {
+   "name": "Meditator",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "second_wind": {
+   "name": "Second Wind",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "fear_of_man": {
+   "name": "Fear of Man",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "early_riser": {
+   "name": "Early Riser",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "ablutomania": {
+   "name": "Ablutomania",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "ennui": {
+   "name": "Ennui",
+   "kind": "D",
+   "rating": ""
+  },
+  "thin_blooded": {
+   "name": "Thin Blooded",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "unquiet_mind": {
+   "name": "Unquiet Mind",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "creeping_cough": {
+   "name": "Creeping Cough",
+   "kind": "D",
+   "rating": ""
+  },
+  "the_runs": {
+   "name": "The Runs",
+   "kind": "D",
+   "rating": ""
+  },
+  "sickly": {
+   "name": "Sickly",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "slowdraw": {
+   "name": "Slowdraw",
+   "kind": "B",
+   "rating": "Remove"
+  },
+  "hatred_of_beast": {
+   "name": "Beast Hater",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "calm": {
+   "name": "Calm",
+   "kind": "B",
+   "rating": "Keep"
+  },
+  "ruins_scrounger": {
+   "name": "Ruins Scrounger",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "weald_tactician": {
+   "name": "Weald Tactician",
+   "kind": "G",
+   "rating": "Keep"
+  },
+  "rabies": {
+   "name": "Rabies",
+   "kind": "D",
+   "rating": ""
+  },
+  "tetanus": {
+   "name": "Tetanus",
+   "kind": "D",
+   "rating": ""
+  }
+ },
+ "classes": {
+  "crusader": {
+   "name": "Crusader",
+   "positions": [
+    "AM",
+    "ST"
+   ]
+  },
+  "highwayman": {
+   "name": "Highwayman",
+   "positions": [
+    "DM",
+    "AM"
+   ]
+  },
+  "plague_doctor": {
+   "name": "Plague Doctor",
+   "positions": [
+    "CB",
+    "DM"
+   ]
+  },
+  "vestal": {
+   "name": "Vestal",
+   "positions": [
+    "CB"
+   ]
+  },
+  "shieldbreaker": {
+   "name": "Shieldbreaker",
+   "positions": [
+    "AM",
+    "ST"
+   ]
+  },
+  "antiquarian": {
+   "name": "Antiquarian",
+   "positions": [
+    "CB",
+    "DM"
+   ]
+  },
+  "grave_robber": {
+   "name": "Grave Robber",
+   "positions": [
+    "DM",
+    "AM"
+   ]
+  },
+  "leper": {
+   "name": "Leper",
+   "positions": [
+    "AM",
+    "ST"
+   ]
+  },
+  "arbalest": {
+   "name": "Arbalest",
+   "positions": [
+    "CB",
+    "DM"
+   ]
+  },
+  "houndmaster": {
+   "name": "Houndmaster",
+   "positions": [
+    "CB",
+    "DM",
+    "AM"
+   ]
+  },
+  "hellion": {
+   "name": "Hellion",
+   "positions": [
+    "AM",
+    "ST"
+   ]
+  },
+  "man_at_arms": {
+   "name": "Man-at-Arms",
+   "positions": [
+    "AM",
+    "ST"
+   ]
+  },
+  "occultist": {
+   "name": "Occultist",
+   "positions": [
+    "CB",
+    "DM"
+   ]
+  },
+  "jester": {
+   "name": "Jester",
+   "positions": [
+    "DM",
+    "AM"
+   ]
+  },
+  "bounty_hunter": {
+   "name": "Bounty Hunter",
+   "positions": [
+    "AM",
+    "ST"
+   ]
+  },
+  "abomination": {
+   "name": "Abomination",
+   "positions": [
+    "AM",
+    "ST"
+   ]
+  },
+  "flagellant": {
+   "name": "Flagellant",
+   "positions": [
+    "AM",
+    "ST"
+   ]
+  },
+  "musketeer": {
+   "name": "Musketeer",
+   "positions": [
+    "CB",
+    "DM"
+   ]
+  }
+ }
+}

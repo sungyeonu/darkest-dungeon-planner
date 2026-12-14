@@ -1,0 +1,24 @@
+{
+  "name": "dd-helper",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Darkest Dungeon 1 weekly helper built on the OpenWorker Harness SDK",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "dd": "node --env-file-if-exists=.env src/cli.mjs",
+    "web": "node --env-file-if-exists=.env src/web.mjs --open",
+    "week": "node --env-file-if-exists=.env src/cli.mjs week",
+    "ask": "node --env-file-if-exists=.env src/cli.mjs ask",
+    "facts": "node --env-file-if-exists=.env src/cli.mjs facts",
+    "tracker": "node --env-file-if-exists=.env src/cli.mjs tracker",
+    "snapshot": "node --env-file-if-exists=.env src/cli.mjs snapshot",
+    "test": "node test/run.mjs"
+  },
+  "dependencies": {
+    "@openworkerai/harness-sdk": "0.1.0-beta.6"
+  }
+}

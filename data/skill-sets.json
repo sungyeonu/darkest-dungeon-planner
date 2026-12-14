@@ -1,0 +1,25 @@
+{
+ "about": "Standard skills per class and rank (4 = back, 1 = front), most important first. Edit freely; npm test checks the ids. The advisor may swap up to 2 per mission with a stated reason.",
+ "sets": {
+  "abomination": { "all": ["transform", "manacles", "rake", "absolution", "vomit", "rage", "slam"] },
+  "antiquarian": { "4": ["flashpowder", "festering_vapours", "invigorating_vapours", "fortifying_vapours"], "3": ["flashpowder", "festering_vapours", "invigorating_vapours", "fortifying_vapours"] },
+  "arbalest": { "4": ["sniper_shot", "sniper_mark", "suppressing_fire", "battlefield_bandage"], "3": ["sniper_shot", "sniper_mark", "suppressing_fire", "battlefield_bandage"] },
+  "bounty_hunter": { "2": ["collect_bounty", "flashbang", "uppercut", "finish_him"], "1": ["collect_bounty", "uppercut", "finish_him", "come_hither"] },
+  "crusader": { "2": ["smite", "stunning_blow", "inspiring_cry", "battle_heal"], "1": ["smite", "stunning_blow", "inspiring_cry", "battle_heal"] },
+  "duelist": { "all": ["touche", "feint", "fleche", "the_boot", "coup_de_grace", "anticipation", "disengage"] },
+  "flagellant": { "2": ["punish", "rain_of_sorrows", "redeem", "endure"], "1": ["punish", "rain_of_sorrows", "redeem", "endure"] },
+  "grave_robber": { "3": ["thrown_dagger", "lunge", "poison_dart", "shadow_fade"], "2": ["pick", "thrown_dagger", "flashing_daggers", "poison_dart"] },
+  "hellion": { "2": ["wicked_hack", "barbaric_yawp", "if_it_bleeds", "adrenaline_rush"], "1": ["wicked_hack", "iron_swan", "barbaric_yawp", "if_it_bleeds"] },
+  "highwayman": { "3": ["pistol_shot", "grape_shot_blast", "duelist_advance", "opened_vein"], "2": ["wicked_slice", "pistol_shot", "duelist_advance", "opened_vein"] },
+  "houndmaster": { "4": ["hounds_rush", "howl", "hounds_harry", "guard_dog"], "3": ["hounds_rush", "howl", "hounds_harry", "guard_dog"], "2": ["hounds_rush", "blackjack", "hounds_harry", "guard_dog"] },
+  "jester": { "3": ["inspiring_tune", "battle_ballad", "harvest", "slice_off"], "2": ["dirk_stab", "harvest", "slice_off", "heroic_end"] },
+  "leper": { "2": ["chop", "hew", "revenge", "solemnity"], "1": ["chop", "hew", "revenge", "solemnity"] },
+  "man_at_arms": { "2": ["crush", "rampart", "defender", "bellow"], "1": ["crush", "rampart", "defender", "bellow"] },
+  "musketeer": { "4": ["aimed_shot", "call_the_shot", "smokescreen", "patch_up"], "3": ["aimed_shot", "call_the_shot", "smokescreen", "patch_up"] },
+  "occultist": { "4": ["wyrd_reconstruction", "weakening_curse", "abyssal_artillery", "daemons_pull"], "3": ["wyrd_reconstruction", "weakening_curse", "abyssal_artillery", "daemons_pull"] },
+  "plague_doctor": { "4": ["plague_grenade", "blinding_gas", "noxious_blast", "battlefield_medicine"], "3": ["plague_grenade", "blinding_gas", "noxious_blast", "battlefield_medicine"] },
+  "runaway": { "3": ["firefly", "controlled_burn", "ransack", "hearthlight"], "2": ["searing_strike", "controlled_burn", "ransack", "run_and_hide"], "1": ["searing_strike", "controlled_burn", "ransack", "run_and_hide"] },
+  "shieldbreaker": { "2": ["pierce", "break_guard", "single_out", "serpents_sway"], "1": ["pierce", "break_guard", "adders_kiss", "serpents_sway"] },
+  "vestal": { "4": ["divine_grace", "gods_comfort", "dazzling_light", "judgement"], "3": ["divine_grace", "gods_comfort", "dazzling_light", "judgement"] }
+ }
+}

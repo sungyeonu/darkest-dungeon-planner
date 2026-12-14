@@ -1,0 +1,20 @@
+node_modules/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Your own plans, tiers, notes and run history
+state/
+
+# Extracted from the game's files. Make your own: npm run snapshot
+data/gamedata.*.json
+
+# Copies of real saves, used only by the local tests
+test/fixtures/
+
+# Original helper scripts the decoder was ported from; not needed to run
+reference/
+
+*.log

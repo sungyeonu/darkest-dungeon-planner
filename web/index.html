@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Darkest Dungeon helper</title>
+<link rel="icon" href="/icon/building/stage_coach">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="week">Loading…</h1>
+  <p id="where"></p>
+  <ul id="wallet" class="wallet" aria-label="Wallet"></ul>
+  <div class="actions">
+    <button id="ask-open" type="button">Ask</button>
+    <button id="plan" type="button" class="primary">Plan next expedition</button>
+  </div>
+</header>
+<p id="notice" class="notice" role="status" hidden></p>
+<section id="progress" class="progress" aria-labelledby="progress-title" aria-busy="true" hidden>
+  <div class="progress-head"><h2 id="progress-title">Planning next expedition</h2><span id="elapsed" class="elapsed" aria-label="Time so far">0:00</span></div>
+  <ol id="steps" class="steps"></ol>
+  <ul id="log" class="log" aria-live="polite"></ul>
+  <div class="row"><button type="button" id="cancel">Cancel</button></div>
+</section>
+<main id="main"></main>
+
+<dialog id="hero" aria-labelledby="hero-name"></dialog>
+<dialog id="ask" class="chat" aria-labelledby="ask-title">
+  <div class="chat-head"><h2 id="ask-title">Ask about your estate</h2><button type="button" id="ask-clear" hidden>New chat</button><button type="button" id="ask-close">Close</button></div>
+  <div id="thread" class="thread" role="log" aria-live="polite" tabindex="-1"></div>
+  <form id="ask-form">
+    <textarea id="question" rows="1" maxlength="2000" required aria-label="Your question" placeholder="Ask about heroes, skills, trinkets or upgrades"></textarea>
+    <button class="primary" id="ask-send">Ask</button><button type="button" id="ask-stop" hidden>Stop</button>
+  </form>
+</dialog>
+<dialog id="approve" aria-labelledby="approve-title">
+  <h2 id="approve-title">Allow this change?</h2>
+  <p>The advisor wants to change your saved tiers or notes. Your game save is never touched.</p>
+  <div id="approve-what"></div>
+  <div class="row"><button type="button" id="deny">Don't allow</button><button type="button" id="allow" class="primary">Allow once</button></div>
+</dialog>
+<script src="/app.js" type="module"></script>
+</body>
+</html>
