@@ -3,7 +3,7 @@
 An unofficial weekly planner for Darkest Dungeon 1. When you are back in town it reads your save and
 suggests who to recruit, what to do in town, which mission to take, the lineup, skills and trinkets.
 
-Code reads the facts and enforces the rules in `SPEC.md`; an AI model only makes the judgment calls.
+Code reads the facts and enforces the rules; an AI model only makes the judgment calls.
 Built on the OpenWorker Harness SDK. Game and save folders are only ever read, never written to.
 
 ## Why I made this
@@ -21,13 +21,30 @@ So I made this.
 ![Ask: questions about your own roster, answered from your save](docs/ask.png)
 
 **Know the game well? Help make it a better advisor.** It needs better instructions, better strategy notes and
-a better page, and much of that takes no coding. See [Contributing](#contributing).
+a better page, and much of that takes no coding. See [Change how it plays](#change-how-it-plays).
 
 ## How it works
 
 This is an AI harness for Darkest Dungeon 1, built on the OpenWorker Harness SDK. It reads your save, gives an AI
 model the real facts and tools to look things up, then checks the model's plan against the game's rules. If a plan
 breaks a rule, the model has to fix it.
+
+## Change how it plays
+
+You don't need to code to make this planner better. Most of its strategy is plain text, so just suggest edits:
+
+| File | What it decides |
+| --- | --- |
+| [dd_tips.md](https://github.com/sungyeonu/darkest-dungeon-planner/blob/main/dd_tips.md) | General strategy |
+| [skill-sets.json](https://github.com/sungyeonu/darkest-dungeon-planner/blob/main/data/skill-sets.json) | Best skills for each class |
+| [user-tables.json](https://github.com/sungyeonu/darkest-dungeon-planner/blob/main/data/user-tables.json) | Which quirks are good or bad |
+| [agent.mjs](https://github.com/sungyeonu/darkest-dungeon-planner/blob/main/src/agent.mjs#L14) | How the AI makes decisions (the plain English part near the top) |
+| [rules.mjs](https://github.com/sungyeonu/darkest-dungeon-planner/blob/main/src/rules.mjs) | Hard rules a plan can't break (this one is code) |
+
+To try an edit yourself, restart the app and make a new plan.
+
+Ideas for the page are welcome too: tell me what you would hide or show. To suggest anything,
+[open an issue](https://github.com/sungyeonu/darkest-dungeon-planner/issues) or send a pull request.
 
 ## Technologies used
 
