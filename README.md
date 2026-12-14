@@ -6,6 +6,13 @@ suggests who to recruit, what to do in town, which mission to take, the lineup, 
 Code reads the facts and enforces the rules in `SPEC.md`; an AI model only makes the judgment calls.
 Built on the OpenWorker Harness SDK. Game and save folders are only ever read, never written to.
 
+![The weekly plan: mission, party, recruits and what to do in town](docs/weekly-plan.webp)
+
+![The roster: stars, quirks, level and stress for each hero](docs/roster.png)
+
+**Know the game well? Help make it a better advisor.** It needs better instructions, better strategy notes and
+a better page, and much of that takes no coding. See [Contributing](#contributing).
+
 ## Setup
 
 You need Windows, the Steam version of the game, [Node.js](https://nodejs.org) 22.9 or later, and an API
@@ -65,7 +72,18 @@ Add `--profile profile_0` (after `--`) to use a profile other than the most rece
 `state/meta.json` holds tiers and notes, `state/overrides.json` your own overrides,
 `state/decisions.jsonl` the decision log.
 
+## Contributing
+
+Ideas, bad-advice reports and pull requests are all welcome:
+
+- **Better at the game:** improve the advisor's instructions and rules
+- **Better resources:** improve the strategy notes, skill sets and quirk ratings
+- **Better page:** improve the layout and looks
+
+[CONTRIBUTING.md](CONTRIBUTING.md) shows which file to edit for each. Did it give you bad advice?
+[Open an issue](https://github.com/sungyeonu/darkest-dungeon-planner/issues) with a screenshot and what you would do instead.
+
 ## License
 
-MIT, see `LICENSE`. It covers this project's code only. Darkest Dungeon belongs to Red Hook Studios; this is a fan
+MIT, see `LICENSE`. It covers this project's code only. Darkest Dungeon, including the art in the screenshots, belongs to Red Hook Studios; this is a fan
 project, not affiliated with or endorsed by them.
