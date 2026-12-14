@@ -119,7 +119,7 @@ Ideas, bad-advice reports and pull requests are all welcome:
 
 - **Better at the game:** improve the advisor's instructions and rules
 - **Better resources:** improve the strategy notes, skill sets and quirk ratings
-- **Better page:** improve the layout and looks
+- **Better page:** improve the layout and looks. I have tried multiple ways, and still am not sure how to list quirks... 
 
 [CONTRIBUTING.md](CONTRIBUTING.md) shows which file to edit for each. Did it give you bad advice?
 [Open an issue](https://github.com/sungyeonu/darkest-dungeon-planner/issues) with a screenshot and what you would do instead.
