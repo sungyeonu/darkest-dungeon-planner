@@ -18,6 +18,20 @@ So I made this.
 **Know the game well? Help make it a better advisor.** It needs better instructions, better strategy notes and
 a better page, and much of that takes no coding. See [Contributing](#contributing).
 
+## How it works
+
+This is an AI harness for Darkest Dungeon 1, built on the OpenWorker Harness SDK. It reads your save, gives an AI
+model the real facts and tools to look things up, then checks the model's plan against the game's rules. If a plan
+breaks a rule, the model has to fix it.
+
+## Technologies used
+
+- **Frontend:** HTML, CSS and JavaScript, with no framework
+- **Backend:** Node.js, running only on your computer
+- **AI agent:** OpenWorker Harness SDK
+- **AI model:** OpenAI API (Anthropic or a local model can be set up instead)
+- **Built with:** Claude Code
+
 ## Setup
 
 You need Windows, the Steam version of the game, [Node.js](https://nodejs.org) 22.9 or later, and an API
