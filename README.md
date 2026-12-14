@@ -13,7 +13,10 @@ So I made this.
 
 ![The weekly plan: mission, party, recruits and what to do in town](docs/weekly-plan.webp)
 
-![The roster: stars, quirks, level and stress for each hero](docs/roster.png)
+- It only reads your save and never changes it
+- It's free and open source, but you need your own AI API key. Plans have cost me about 3 to 9 cents each
+- Your roster and hero names are sent to the AI provider you choose
+- Windows and Steam only, and setup takes a few steps.. Mac coming soon!
 
 **Know the game well? Help make it a better advisor.** It needs better instructions, better strategy notes and
 a better page, and much of that takes no coding. See [Contributing](#contributing).
