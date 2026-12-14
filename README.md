@@ -18,6 +18,8 @@ So I made this.
 - Your roster and hero names are sent to the AI provider you choose
 - Windows and Steam only, and setup takes a few steps.. Mac coming soon!
 
+![Ask: questions about your own roster, answered from your save](docs/ask.png)
+
 **Know the game well? Help make it a better advisor.** It needs better instructions, better strategy notes and
 a better page, and much of that takes no coding. See [Contributing](#contributing).
 
