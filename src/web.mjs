@@ -118,7 +118,13 @@ const friendly = e => /\((configuration|authentication|quota|billing|rate)/i.tes
 
 async function main() {
   const port = Number(process.env.DD_PORT ?? 4747), url = `http://localhost:${port}`;
-  const open = () => { if (process.argv.includes('--open')) spawn('cmd', ['/c', 'start', '', url], { detached: true, stdio: 'ignore' }).unref(); };
+  const open = () => {
+    if (!process.argv.includes('--open')) return;
+    const [cmd, args] = process.platform === 'darwin' ? ['open', [url]]
+      : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]]
+      : ['xdg-open', [url]];
+    spawn(cmd, args, { detached: true, stdio: 'ignore' }).unref();
+  };
   const server = createApp();
   server.on('error', async e => {
     const ours = e.code === 'EADDRINUSE' && await fetch(`${url}/api/ping`).then(r => r.json()).then(r => r.app === 'dd-helper', () => false);

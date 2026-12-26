@@ -16,7 +16,7 @@ So I made this.
 - It only reads your save and never changes it
 - It's free and open source, but you need your own AI API key. Plans have cost me about 3 to 9 cents each
 - Your roster and hero names are sent to the AI provider you choose
-- Windows and Steam only, and setup takes a few steps.. Mac coming soon!
+- Windows and Mac, Steam only, and setup takes a few steps
 
 ![Ask: questions about your own roster, answered from your save](docs/ask.png)
 
@@ -56,12 +56,12 @@ Ideas for the page are welcome too: tell me what you would hide or show. To sugg
 
 ## Setup
 
-You need Windows, the Steam version of the game, [Node.js](https://nodejs.org) 22.9 or later, and an API
-key (OpenAI or Anthropic) or a local model.
+You need Windows or macOS, the Steam version of the game, [Node.js](https://nodejs.org) 22.9 or later, and an
+API key (OpenAI or Anthropic) or a local model.
 
 1. Download this repository and run `npm install` in its folder.
 2. Copy `.env.example` to `.env` and fill in one provider. Never share or commit `.env`.
-3. Double-click `Darkest Helper.cmd`.
+3. Double-click `Darkest Helper.cmd` on Windows or `Darkest Helper.command` on Mac.
 
 Saves are found automatically; with several Steam accounts, the one that played last is used. If Steam or
 the game is somewhere else, set the folders at the bottom of `.env`.
@@ -72,8 +72,9 @@ Plans and history stay in `state/` on your computer.
 
 ## Each week, once you are back in town
 
-Double-click `Darkest Helper.cmd` (or run `npm run web`). The page opens at http://localhost:4747 and works
-only on this computer. Keep the black window open while you use it; close it to stop.
+Double-click `Darkest Helper.cmd` on Windows or `Darkest Helper.command` on Mac (or run `npm run web`). The
+page opens at http://localhost:4747 and works only on this computer. Keep the terminal window open while you
+use it; close it to stop.
 
 Prefer text? `npm run week` prints the same plan in the terminal.
 
