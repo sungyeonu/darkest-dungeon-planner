@@ -71,17 +71,26 @@ function town(plan) {
   for (const c of plan.cut) put('roster', { hero: c.hero, title: c.hero.name, reason: c.reason, danger: true });
   for (const t of [...plan.town].sort((x, y) => (y.group === 'Upgrades') - (x.group === 'Upgrades'))) put(placeOf(t), { ...t, title: title(t) });
   for (const r of plan.recruits) if (r.decision === 'Recruit') put('stage_coach', { hero: r.hero, title: `Recruit ${r.hero.name}`, note: r.hero.class, reason: r.reason });
-  for (const d of plan.untreated ?? []) put('sanitarium', { hero: d.hero, title: `${d.hero.name}: remove ${d.name}`, note: `${num(d.gold)} gold`,
-    reason: [`${d.effects.join(', ')}.`, d.onMission && 'On this week’s mission, so do it once they are back.', d.reason].filter(Boolean).join(' ') });
+  const deferred = [];
+  for (const d of plan.untreated ?? []) {
+    const item = { hero: d.hero, title: `${d.hero.name}: remove ${d.name}`, note: `${num(d.gold)} gold`,
+      reason: [`${d.effects.join(', ')}.`, d.onMission && 'On this week’s mission, so do it once they are back.', d.reason].filter(Boolean).join(' ') };
+    if (d.locked) deferred.push({ ...item, unlockWeek: d.unlockWeek }); else put('sanitarium', item);
+  }
   for (const t of training) put('guild', { hero: t.hero, title: `${t.who}: ${t.what}`, note: t.gold > 0 && `${num(t.gold)} gold` });
   const used = [...places].filter(([, items]) => items.length), tooDear = training.reduce((n, t) => n + t.gold, 0) > state.wallet.gold;
+  const deferredBlock = deferred.length ? el('div.place', {},
+    el('h3', {}, icon('building/sanitarium'), `Sanitarium (opens week ${deferred[0].unlockWeek})`),
+    el('ul.todo', {}, deferred.map(d => el('li', { class: 'already' },
+      portrait(d.hero),
+      el('div', {}, el('strong', {}, d.title), el('p', {}, `Waiting until the Sanitarium opens on week ${d.unlockWeek}. ${d.reason}`)))))) : null;
   return section('town', 'Do in town', null, used.length ? used.map(([b, items]) => el('div.place', {},
     el('h3', {}, b !== 'roster' && b !== 'event' && icon(`building/${b}`), BUILDINGS[b] ?? b),
     el('ul.todo', {}, items.map(t => el('li', { class: t.already && 'already' },
       t.hero ? portrait(t.hero) : icon(t.icon, 'face'),
       el('div', {}, el('strong', { class: t.danger && 'danger' }, t.title), t.note && el('span.note', {}, t.note), t.reason && el('p', {}, t.reason))))),
     b === 'guild' && tooDear && el('p.danger', {}, 'These skills cost more gold than you have. Learn new skills before upgrading.')))
-    : el('p.quiet', {}, 'Nothing to do in town this week.'));
+    : el('p.quiet', {}, 'Nothing to do in town this week.'), deferredBlock);
 }
 
 const recruits = (s, plan) => section('coach', 'Stagecoach', `Roster ${s.roster.size}${s.roster.capacity ? ` of ${s.roster.capacity}` : ''}`,

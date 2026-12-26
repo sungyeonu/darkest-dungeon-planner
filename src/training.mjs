@@ -24,14 +24,15 @@ export function training(h, ids, world, g) {
   const skills = ids.map(id => {
     const equipped = h.skills.includes(id), codes = h.upgrades[`${h.classId}.${id}`] ?? [];
     const have = Math.max(codes.length, equipped ? 1 : 0); // recruits arrive knowing the skills they have equipped
-    let rank = have, gold = 0;
+    let rank = have, gold = 0, learnGold = 0;
     for (const l of (g.data.trees[`${h.classId}.${id}`]?.levels ?? []).slice(have)) {
       if (l.heroLevel > h.level || l.needs.some(([t, c]) => t.startsWith('guild.') && !owned(t).includes(c))) break;
+      if (rank === 0) learnGold += Math.round((l.cost.gold ?? 0) * (1 - discount));
       rank++; gold += Math.round((l.cost.gold ?? 0) * (1 - discount));
     }
-    return { id, name: names.get(id) ?? id, equipped, learned: have > 0, have, rank, gold };
+    return { id, name: names.get(id) ?? id, equipped, learned: have > 0, have, rank, gold, learnGold };
   });
-  return { skills, gold: skills.reduce((n, s) => n + s.gold, 0) };
+  return { skills, gold: skills.reduce((n, s) => n + s.gold, 0), learnGold: skills.reduce((n, s) => n + s.learnGold, 0) };
 }
 export const planTraining = (plan, world, g) => {
   const all = new Map([...world.heroes, ...world.recruits].map(h => [h.id, h]));

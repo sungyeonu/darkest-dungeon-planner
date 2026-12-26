@@ -40,6 +40,7 @@ function untreated(plan, world, g) {
   return world.heroes.filter(h => !gone.has(h.id)).flatMap(h => curable(g, h)
     .filter(q => !plan.town.some(t => t.group === 'Sanitarium (disease)' && t.hero?.id === h.id && t.what === `remove ${q.name}`))
     .map(q => ({ hero: heroView(h, g), name: q.name, effects: q.effects ?? ['unknown'], gold: Math.round(world.activities.disease_treatment.gold.disease * h.costMultiplier), onMission: party.has(h.id),
+      locked: !!world.activities.disease_treatment?.buildingLocked, unlockWeek: world.activities.disease_treatment?.unlockWeek ?? null,
       reason: plan.diseaseWait?.find(x => x.hero === h.id && x.quirk === q.id)?.reason ?? null })));
 }
 

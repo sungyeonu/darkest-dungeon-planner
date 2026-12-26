@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { parsePlan, providerFromEnv } from '../src/agent.mjs';
 import { assertWritable, findSaveRoot, GAME_DIR, ROOT, SAVE_ROOT, USERDATA } from '../src/config.mjs';
+import { BUILDING_UNLOCK_WEEK, buildingUnlocked } from '../src/world.mjs';
 import { readProfile } from '../src/saves.mjs';
 import { SKILL_SETS } from '../src/training.mjs';
 import { blocks, inline } from '../web/format.js';
@@ -20,6 +21,12 @@ test('the save folder is the Steam account that played last', () => {
   account('1', 1000); const latest = account('2', 3000); account('3', 2000);
   assert.equal(findSaveRoot(userdata), latest);
   assert.equal(findSaveRoot(join(userdata, 'missing')), join(userdata, 'missing'));
+});
+test('buildings open as the campaign reaches their week', () => {
+  assert.equal(BUILDING_UNLOCK_WEEK.guild, 3);
+  assert.ok(buildingUnlocked('stage_coach', 1) && !buildingUnlocked('guild', 1) && !buildingUnlocked('sanitarium', 3));
+  assert.ok(buildingUnlocked('guild', 3) && buildingUnlocked('sanitarium', 4));
+  assert.ok(buildingUnlocked('guild', null));
 });
 test('missing saves give a readable error', () => {
   assert.throws(() => readProfile({ root: mkdtempSync(join(tmpdir(), 'dd-empty-')) }), /No Darkest Dungeon saves.*DD_SAVE_ROOT/);

@@ -34,6 +34,8 @@ function printFacts({ world, g }) {
   if (world.event) print(`Town event: ${world.event.name}`);
   print(`Wallet: ${Object.entries(world.wallet).map(([k, v]) => `${v} ${k}`).join(', ')}`);
   print(`Roster: ${world.roster.size}/${world.roster.capacity ?? 'unknown'}   Bottleneck: ${world.bottleneck ?? 'none'}`);
+  const locked = Object.entries(world.buildingsLocked ?? {});
+  if (locked.length) print(`Locked buildings: ${locked.map(([b, w]) => `${b} (week ${w})`).join(', ')}`);
   const f = weeklyFacts({ world, g, state: { decisions: () => [] } });
   print('\nQuests');
   for (const q of f.quests) print(`  ${q.boss ? 'BOSS ' : ''}${q.name}, ${q.region}, ${q.difficultyName}, ${q.length}: ${q.legal_lineups} legal lineups; ${q.trinkets.map(t => `${t.name} (${t.unknown ? 'unknown' : t.effects.join(', ')})`).join(', ')}`);

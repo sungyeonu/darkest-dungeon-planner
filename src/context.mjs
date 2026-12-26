@@ -38,6 +38,7 @@ export function heroFacts(h, world, g) {
 
 export function weeklyFacts({ world, g, state }) {
   return { week: world.week, warnings: world.warnings, town_event: world.event, wallet: world.wallet, roster: world.roster,
+    buildings_locked: world.buildingsLocked,
     heroes: world.heroes.map(h => heroFacts(h, world, g)), recruits: world.recruits.map(h => heroFacts(h, world, g)),
     standard_skills: Object.fromEntries([...new Set([...world.heroes, ...world.recruits].map(h => h.classId))].map(c => [c, SKILL_SETS[c] ?? null])),
     quests: world.quests.map(q => ({ ...q, legal_lineups: legalLineups(world, g, q).count, ...(q.boss ? { outgrowing: outgrowing(world, g, q) } : {}) })),

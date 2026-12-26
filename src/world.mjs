@@ -81,10 +81,18 @@ export function clashesWith(g, hero, dungeon, enemies = REGION_ENEMIES[dungeon] 
 
 const values = o => Object.values(o ?? {});
 
+// Buildings open as the campaign advances; the game keeps this schedule out of its data files.
+export const BUILDING_UNLOCK_WEEK = { stage_coach: 1, abbey: 2, tavern: 2, blacksmith: 3, guild: 3, sanitarium: 4, nomad_wagon: 4, camping_trainer: 4 };
+export const buildingUnlocked = (building, week) => week == null || week >= (BUILDING_UNLOCK_WEEK[building] ?? 1);
+
 export function buildWorld({ save, g, state, now = Date.now() }) {
   const { roster, town, quest, estate, upgrades, town_event: ev, game } = save.raw;
   const warnings = [...(g.warnings ?? [])];
   const unknown = new Set();
+  // The log counts every week. The event file only remembers the last week that had an event, one lower in the same week,
+  // so it is not reliable enough to gate buildings: only the campaign log may.
+  const total = asInt(save.raw.campaign_log?.total_weeks), week = total > 0 ? total - 1 : ev ? asInt(ev.last_town_event_week) : null;
+  const unlocked = building => buildingUnlocked(building, total > 0 ? total - 1 : null);
 
   // Purchased buildings: upgrade tree ids are stored as string hashes.
   const bought = {}, heroUpgrades = {};
@@ -112,10 +120,11 @@ export function buildWorld({ save, g, state, now = Date.now() }) {
       else if (i < total && asInt(s.resident_occupied) !== -1) used++; // the Caretaker took it
     });
     const locked = effects.some(e => e.type === 'activity_lock' && e.target === id);
+    const buildingLocked = !unlocked(a.building);
     const free = effects.some(e => e.type === 'free_activity' && e.target === id);
     const change = effects.filter(e => e.type === 'activity_cost_change' && e.target === id).reduce((n, e) => n + e.amount, 0);
     const price = list => { const c = best(list, tree); return c ? (free ? 0 : Math.round(c.gold * (1 + change))) : null; };
-    activities[id] = { id, name: g.str(`town_activity_name_${id}`, id), building: a.building, slotsFree: locked ? 0 : Math.max(0, total - used), slots: total, locked, free,
+    activities[id] = { id, name: g.str(`town_activity_name_${id}`, id), building: a.building, buildingLocked, unlockWeek: BUILDING_UNLOCK_WEEK[a.building] ?? 1, slotsFree: locked || buildingLocked ? 0 : Math.max(0, total - used), slots: total, locked, free,
       gold: Object.fromEntries(Object.entries(a.costs).map(([k, v]) => [k, price(v)]).filter(([, v]) => v != null)),
       stressHeal: best(a.stressHeal, tree)?.value ?? null, blockedByQuirks: a.blockedByQuirks };
   }
@@ -177,10 +186,11 @@ export function buildWorld({ save, g, state, now = Date.now() }) {
   const nextUpgrades = Object.entries(g.data.trees).filter(([, t]) => !t.instanced && t.tags?.includes('building')).flatMap(([tree, t]) => {
     const next = t.levels.find(l => !has(tree, l.code));
     if (!next) return [];
+    const building = tree.split('.')[0];
     const missing = Object.fromEntries(Object.entries(next.cost).map(([c, n]) => [c, n - (wallet[c] ?? 0)]).filter(([, n]) => n > 0));
-    const locked = next.needs.filter(([a, c]) => !has(a, c)).map(([a]) => g.treeName(a));
-    return [{ tree, building: tree.split('.')[0], name: g.treeName(tree), level: t.levels.indexOf(next) + 1, of: t.levels.length, code: next.code,
-      cost: Object.fromEntries(Object.entries(next.cost).filter(([, n]) => n > 0)), missing, locked, affordable: !locked.length && !Object.keys(missing).length, priority: PRIORITY[tree.split('.')[0]] ?? 3 }];
+    const locked = [...(unlocked(building) ? [] : [`unlocks on week ${BUILDING_UNLOCK_WEEK[building] ?? 1}`]), ...next.needs.filter(([a, c]) => !has(a, c)).map(([a]) => g.treeName(a))];
+    return [{ tree, building, name: g.treeName(tree), level: t.levels.indexOf(next) + 1, of: t.levels.length, code: next.code,
+      cost: Object.fromEntries(Object.entries(next.cost).filter(([, n]) => n > 0)), missing, locked, affordable: !locked.length && !Object.keys(missing).length, priority: PRIORITY[building] ?? 3 }];
   }).sort((a, b) => a.priority - b.priority);
   // Bottleneck = heirloom most often missing across the next upgrades, by total shortfall.
   const shortfall = {};
@@ -202,10 +212,9 @@ export function buildWorld({ save, g, state, now = Date.now() }) {
     warnings.push(`Roster capacity unknown: ${heroes.length} heroes, but purchased upgrades only explain ${capacity}. Check space in the game.`);
     capacity = null;
   }
-  // The log counts every week. The event file only remembers the last week that had an event, one lower in the same week.
-  const total = asInt(save.raw.campaign_log?.total_weeks), week = total > 0 ? total - 1 : ev ? asInt(ev.last_town_event_week) : null;
   const classes = new Set(heroes.map(h => h.classId));
   return { profile: save.profile, savedAt: Math.max(...Object.values(save.mtimes)), generatedAt: now, mtimes: save.mtimes, week,
+    buildingsLocked: Object.fromEntries(Object.entries(BUILDING_UNLOCK_WEEK).filter(([b]) => !unlocked(b))),
     warnings, event: eventId ? { id: eventId, name: g.str(`town_event_title_${eventId}`, eventId), effects } : null,
     heroes, recruits, quests, wallet, trinkets: Object.values(trinkets), activities, bought, nextUpgrades, bottleneck, freeBuilding, roster: { size: heroes.length, capacity },
     sellable: Object.values(trinkets).filter(t => t.classes?.length && !t.classes.some(c => classes.has(c)))
